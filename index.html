@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Stock Management – Login</title>
+<link rel="stylesheet" href="./style.css">
+</head>
+<body>
+  <div class="bg"></div>
+  <div class="overlay"></div>
+
+  <div class="wrap">
+    <div class="card" id="loginCard">
+      <div class="badge">Stock Management</div>
+      <h1 class="title">Welcome back</h1>
+      <p class="subtitle">Sign in to continue</p>
+
+      <form id="loginForm" novalidate>
+        <div class="field">
+          <label for="username">Username</label>
+          <input class="input" id="username" name="username" type="text" placeholder="Username" autocomplete="username" required>
+        </div>
+
+        <div class="field input-wrap">
+          <label for="password">Password</label>
+          <input class="input" id="password" name="password" type="password" placeholder="Your password" autocomplete="current-password" required>
+          <span class="toggle" id="togglePwd" title="Show/Hide Password">Show</span>
+        </div>
+
+        <button class="btn" type="submit">Login</button>
+        <div class="error" id="errorBox">Invalid username or password.</div>
+      </form>
+    </div>
+
+    <div class="card success" id="successCard" aria-live="polite">
+      <div class="badge">Success</div>
+      <h2 class="title">You’re logged in!</h2>
+      <p class="subtitle">Welcome to the dashboard.</p>
+      <div class="ok">Proceed</div>
+      <div class="hint" style="margin-top:12px;">(This is a demo screen. Replace with your dashboard.)</div>
+    </div>
+  </div>
+
+<script>
+
+  const password = document.getElementById('password');
+  const togglePwd = document.getElementById('togglePwd');
+  togglePwd.addEventListener('click', () => {
+    const isPwd = password.type === 'password';
+    password.type = isPwd ? 'text' : 'password';
+    togglePwd.textContent = isPwd ? 'Hide' : 'Show';
+  });
+
+  const form = document.getElementById('loginForm');
+  const errorBox = document.getElementById('errorBox');
+  const loginCard = document.getElementById('loginCard');
+  const successCard = document.getElementById('successCard');
+
+  form.addEventListener('submit', (e) => {
+    e.preventDefault();
+
+    const username = (document.getElementById('username').value || '').trim();
+    const pass = (document.getElementById('password').value || '').trim();
+
+    if(!username || !pass){
+      showError('Please fill in both fields.');
+      return;
+    }
+
+    if (username === 'admin' && pass === 'admin@123') {
+    
+      errorBox.style.display = 'none';
+      loginCard.style.display = 'none';
+      successCard.style.display = 'block';
+    } else {
+      showError('Invalid username or password.');
+    }
+  });
+
+  function showError(msg){
+    errorBox.textContent = msg;
+    errorBox.style.display = 'block';
+    form.classList.remove('shake');
+    void form.offsetWidth;
+    form.classList.add('shake');
+  }
+</script>
+</body>
+</html>
